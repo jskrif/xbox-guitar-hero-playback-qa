@@ -1,0 +1,29 @@
+name: Cloud media preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify Linux tools and synthetic audiovisual decode
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y ffmpeg
+          fi
+          ffmpeg -v error -f lavfi -i testsrc2=size=320x180:rate=30 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 2 -c:v libx264 -c:a aac synthetic.mp4
+          ffprobe -v error -count_frames -show_entries stream=codec_type,sample_rate,nb_read_frames -of json synthetic.mp4 > probe.json
+          python3 - <<'PY'
+          import json, os, platform
+          streams = json.load(open("probe.json"))["streams"]
+          video, = [s for s in streams if s["codec_type"] == "video"]
+          audio, = [s for s in streams if s["codec_type"] == "audio"]
+          assert int(video["nb_read_frames"]) == 60 and int(audio["sample_rate"]) == 48000
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(f"Verified 60 decoded synthetic frames and 48 kHz audio on {platform.system()} {platform.machine()}.\n")
+          PY
