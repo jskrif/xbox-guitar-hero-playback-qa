@@ -1,7 +1,9 @@
 """Triage captured video and audio using FFmpeg and a bounded window of decoded frames."""
 import argparse
+from contextlib import contextmanager
 from collections import Counter, deque
 from fractions import Fraction
+import fcntl
 import json
 import math
 from pathlib import Path
@@ -10,6 +12,7 @@ import re
 import shutil
 import subprocess
 import threading
+import tempfile
 
 import numpy as np
 
@@ -137,7 +140,7 @@ def scan_video(path, profile, events):
         rate = 0
     nominal = 1 / rate if rate > 0 else None
     previous = middle = None
-    last_time = middle_time = hold_start = last_motion = None
+    previous_time = middle_time = hold_start = last_motion = None
     eligible = False
     frozen_count = 0
     intervals = deque(maxlen=31)
@@ -153,7 +156,12 @@ def scan_video(path, profile, events):
         if middle is not None:
             dt = ts-middle_time
             if dt <= 0:
-                raise ValueError("Non-increasing presentation timestamps in video")
+                finish_hold(middle_time)
+                events.add("video_nonincreasing_timestamp", min(ts, middle_time), max(ts, middle_time),
+                           previous_pts_s=round(middle_time, 5), current_pts_s=round(ts, 5))
+                previous, middle, previous_time, middle_time = None, current, None, ts
+                frozen_count, hold_start, last_motion = 0, None, None
+                continue
             baseline = float(np.median(intervals)) if len(intervals) >= 5 else nominal
             if baseline and dt > max(1.8*baseline, baseline+.012):
                 events.add("video_timestamp_gap", middle_time, ts, reference_interval_s=round(baseline, 6))
@@ -172,7 +180,8 @@ def scan_video(path, profile, events):
                 frozen_count = 0
                 if delta.mean() >= .8 or (delta > 8).mean() >= .012:
                     last_motion = ts
-            if previous is not None:
+            adjacent = baseline is None or max(dt, middle_time-previous_time if previous_time is not None else 0) <= 1.8*baseline
+            if previous is not None and adjacent:
                 # Detect compact patches that brighten/darken and return to the prior appearance.
                 different = ((np.abs(middle-previous) >= FLASH_DIFFERENCE) &
                              (delta >= FLASH_DIFFERENCE) & (np.abs(current-previous) <= 16))
@@ -185,7 +194,7 @@ def scan_video(path, profile, events):
                                bounds_xyxy_normalized=[round(xx.min()/WIDTH, 4), round(yy.min()/HEIGHT, 4),
                                                         round((xx.max()+1)/WIDTH, 4), round((yy.max()+1)/HEIGHT, 4)])
         previous, middle = middle, current
-        last_time, middle_time = middle_time, ts
+        previous_time, middle_time = middle_time, ts
     if not count:
         raise ValueError("The video has no decodable frames")
     step = float(np.median(intervals)) if intervals else (nominal or 0)
@@ -219,6 +228,26 @@ def scan_audio(path, offset, events):
         proc.stderr.close()
 
 
+@contextmanager
+def output_transaction(output):
+    output.mkdir(parents=True, exist_ok=True)
+    # flock releases on process exit. A retry can recover an interrupted result.
+    with (output/".analyzer.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (output/"summary.json").exists():
+            raise FileExistsError("Output directory already contains a completed result")
+        with tempfile.TemporaryDirectory(prefix=".analysis-", dir=output) as name:
+            stage = Path(name)
+            yield stage
+            (stage/"events.jsonl").replace(output/"events.jsonl")
+            (stage/"summary.json").replace(output/"summary.json")
+
+
+def stream_start(stream):
+    value = stream.get("start_time")
+    return float(value) if value not in (None, "N/A") else 0.0
+
+
 def analyze(path, output, labels):
     if not path.is_file():
         raise ValueError("Supply a local capture file")
@@ -229,17 +258,18 @@ def analyze(path, output, labels):
     audio = next((s for s in info["streams"] if s["codec_type"]=="audio"), None)
     if not video:
         raise ValueError("The capture has no video stream")
-    output.mkdir(parents=True, exist_ok=True)
     segments = read_segments(labels)
-    temp = output/"events.partial.jsonl"
-    summary = output/"summary.json"
-    if any((output/f).exists() for f in ("summary.json", "events.jsonl")):
-        raise FileExistsError("Output directory already contains completed results")
+    with output_transaction(output) as stage:
+        analyze_streams(path, info, video, audio, segments, stage)
+
+
+def analyze_streams(path, info, video, audio, segments, stage):
+    temp = stage/"events.jsonl"
     with temp.open("x") as stream:
         events = Events(stream, segments)
         stats = scan_video(path, video, events)
         if audio:
-            offset = float(audio.get("start_time", 0)) - float(video.get("start_time", 0))
+            offset = stream_start(audio) - stream_start(video)
             scan_audio(path, offset, events)
     report = dict(source_file=path.name, metadata=info, timeline="seconds from first video PTS",
                   video=stats, audio_present=bool(audio), segments=segments, counts=dict(events.totals),
@@ -252,12 +282,10 @@ def analyze(path, output, labels):
                       "Near-identical decoded images after recent motion can indicate a hold. Menus and intentionally still scenes can also qualify.",
                       "Single-frame changes can include normal lighting, notes, UI animation, scene transitions and compression.",
                       "Silence can be authored. Input-to-display latency, controller calibration and the TV image require independent measurements.",
+                      "Flicker bounds are normalized to the letterboxed analysis image.",
                       "Timeline labels come only from supplied intervals. Scoring, menu identity and game state are unverified elsewhere.",
                       "Events are streamed in separate video and audio passes. Use timestamps to order them."])
-    summary_temp = output/"summary.partial.json"
-    summary_temp.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
-    temp.rename(output/"events.jsonl")
-    summary_temp.rename(summary)
+    (stage/"summary.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
 
 
 if __name__ == "__main__":
