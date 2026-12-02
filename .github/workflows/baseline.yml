@@ -1,0 +1,46 @@
+name: Analyze complete Xbox baseline
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Published complete baseline release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require every cold and warm Twitch receipt
+        env:
+          TAG: ${{ inputs.baseline }}
+        run: python3 baseline.py "$TAG"
+  analyze:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        title: [g01, g02, g03, g04, g05, g06, g07, g08, g09, g10]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install media tools
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg python3-numpy
+      - name: Analyze recordings for this title
+        env:
+          TAG: ${{ inputs.baseline }}
+          TITLE_ID: ${{ matrix.title }}
+        run: /usr/bin/python3 baseline.py "$TAG" --title "$TITLE_ID" --output out
+      - name: Retain review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: playback-${{ matrix.title }}
+          path: out/
+          retention-days: 14

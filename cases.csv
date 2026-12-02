@@ -1,0 +1,91 @@
+id,title_id,title,song,difficulty
+g01t1-easy,g01,Guitar Hero (USA),Bark at the Moon,Easy
+g01t1-medium,g01,Guitar Hero (USA),Bark at the Moon,Medium
+g01t1-hard,g01,Guitar Hero (USA),Bark at the Moon,Hard
+g01t1-expert,g01,Guitar Hero (USA),Bark at the Moon,Expert
+g01t2-easy,g01,Guitar Hero (USA),Cowboys from Hell,Easy
+g01t2-medium,g01,Guitar Hero (USA),Cowboys from Hell,Medium
+g01t2-hard,g01,Guitar Hero (USA),Cowboys from Hell,Hard
+g01t2-expert,g01,Guitar Hero (USA),Cowboys from Hell,Expert
+g02t1-easy,g02,Guitar Hero II (USA),Jordan,Easy
+g02t1-medium,g02,Guitar Hero II (USA),Jordan,Medium
+g02t1-hard,g02,Guitar Hero II (USA),Jordan,Hard
+g02t1-expert,g02,Guitar Hero II (USA),Jordan,Expert
+g02t2-easy,g02,Guitar Hero II (USA),Hangar 18,Easy
+g02t2-medium,g02,Guitar Hero II (USA),Hangar 18,Medium
+g02t2-hard,g02,Guitar Hero II (USA),Hangar 18,Hard
+g02t2-expert,g02,Guitar Hero II (USA),Hangar 18,Expert
+g03t1-easy,g03,Guitar Hero Encore - Rocks the 80s (USA),Play With Me,Easy
+g03t1-medium,g03,Guitar Hero Encore - Rocks the 80s (USA),Play With Me,Medium
+g03t1-hard,g03,Guitar Hero Encore - Rocks the 80s (USA),Play With Me,Hard
+g03t1-expert,g03,Guitar Hero Encore - Rocks the 80s (USA),Play With Me,Expert
+g03t2-easy,g03,Guitar Hero Encore - Rocks the 80s (USA),Electric Eye,Easy
+g03t2-medium,g03,Guitar Hero Encore - Rocks the 80s (USA),Electric Eye,Medium
+g03t2-hard,g03,Guitar Hero Encore - Rocks the 80s (USA),Electric Eye,Hard
+g03t2-expert,g03,Guitar Hero Encore - Rocks the 80s (USA),Electric Eye,Expert
+g04t1-easy,g04,Guitar Hero III - Legends of Rock (USA),Through the Fire and Flames,Easy
+g04t1-medium,g04,Guitar Hero III - Legends of Rock (USA),Through the Fire and Flames,Medium
+g04t1-hard,g04,Guitar Hero III - Legends of Rock (USA),Through the Fire and Flames,Hard
+g04t1-expert,g04,Guitar Hero III - Legends of Rock (USA),Through the Fire and Flames,Expert
+g04t2-easy,g04,Guitar Hero III - Legends of Rock (USA),Raining Blood,Easy
+g04t2-medium,g04,Guitar Hero III - Legends of Rock (USA),Raining Blood,Medium
+g04t2-hard,g04,Guitar Hero III - Legends of Rock (USA),Raining Blood,Hard
+g04t2-expert,g04,Guitar Hero III - Legends of Rock (USA),Raining Blood,Expert
+g05t1-easy,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Train Kept A-Rollin’,Easy
+g05t1-medium,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Train Kept A-Rollin’,Medium
+g05t1-hard,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Train Kept A-Rollin’,Hard
+g05t1-expert,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Train Kept A-Rollin’,Expert
+g05t2-easy,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Back in the Saddle,Easy
+g05t2-medium,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Back in the Saddle,Medium
+g05t2-hard,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Back in the Saddle,Hard
+g05t2-expert,g05,"Guitar Hero - Aerosmith (USA) (En,Fr)",Back in the Saddle,Expert
+g06t1-beginner,g06,"Guitar Hero World Tour (USA) (En,Fr)",Hot for Teacher,Beginner
+g06t1-easy,g06,"Guitar Hero World Tour (USA) (En,Fr)",Hot for Teacher,Easy
+g06t1-medium,g06,"Guitar Hero World Tour (USA) (En,Fr)",Hot for Teacher,Medium
+g06t1-hard,g06,"Guitar Hero World Tour (USA) (En,Fr)",Hot for Teacher,Hard
+g06t1-expert,g06,"Guitar Hero World Tour (USA) (En,Fr)",Hot for Teacher,Expert
+g06t2-beginner,g06,"Guitar Hero World Tour (USA) (En,Fr)",Satch Boogie,Beginner
+g06t2-easy,g06,"Guitar Hero World Tour (USA) (En,Fr)",Satch Boogie,Easy
+g06t2-medium,g06,"Guitar Hero World Tour (USA) (En,Fr)",Satch Boogie,Medium
+g06t2-hard,g06,"Guitar Hero World Tour (USA) (En,Fr)",Satch Boogie,Hard
+g06t2-expert,g06,"Guitar Hero World Tour (USA) (En,Fr)",Satch Boogie,Expert
+g07t1-beginner,g07,Guitar Hero - Metallica (USA),Dyers Eve,Beginner
+g07t1-easy,g07,Guitar Hero - Metallica (USA),Dyers Eve,Easy
+g07t1-medium,g07,Guitar Hero - Metallica (USA),Dyers Eve,Medium
+g07t1-hard,g07,Guitar Hero - Metallica (USA),Dyers Eve,Hard
+g07t1-expert,g07,Guitar Hero - Metallica (USA),Dyers Eve,Expert
+g07t2-beginner,g07,Guitar Hero - Metallica (USA),War Ensemble,Beginner
+g07t2-easy,g07,Guitar Hero - Metallica (USA),War Ensemble,Easy
+g07t2-medium,g07,Guitar Hero - Metallica (USA),War Ensemble,Medium
+g07t2-hard,g07,Guitar Hero - Metallica (USA),War Ensemble,Hard
+g07t2-expert,g07,Guitar Hero - Metallica (USA),War Ensemble,Expert
+g08t1-beginner,g08,Guitar Hero - Smash Hits (USA),Through the Fire and Flames,Beginner
+g08t1-easy,g08,Guitar Hero - Smash Hits (USA),Through the Fire and Flames,Easy
+g08t1-medium,g08,Guitar Hero - Smash Hits (USA),Through the Fire and Flames,Medium
+g08t1-hard,g08,Guitar Hero - Smash Hits (USA),Through the Fire and Flames,Hard
+g08t1-expert,g08,Guitar Hero - Smash Hits (USA),Through the Fire and Flames,Expert
+g08t2-beginner,g08,Guitar Hero - Smash Hits (USA),Play With Me,Beginner
+g08t2-easy,g08,Guitar Hero - Smash Hits (USA),Play With Me,Easy
+g08t2-medium,g08,Guitar Hero - Smash Hits (USA),Play With Me,Medium
+g08t2-hard,g08,Guitar Hero - Smash Hits (USA),Play With Me,Hard
+g08t2-expert,g08,Guitar Hero - Smash Hits (USA),Play With Me,Expert
+g09t1-beginner,g09,"Guitar Hero 5 (USA) (En,Fr)",Scatterbrain (As Lovers),Beginner
+g09t1-easy,g09,"Guitar Hero 5 (USA) (En,Fr)",Scatterbrain (As Lovers),Easy
+g09t1-medium,g09,"Guitar Hero 5 (USA) (En,Fr)",Scatterbrain (As Lovers),Medium
+g09t1-hard,g09,"Guitar Hero 5 (USA) (En,Fr)",Scatterbrain (As Lovers),Hard
+g09t1-expert,g09,"Guitar Hero 5 (USA) (En,Fr)",Scatterbrain (As Lovers),Expert
+g09t2-beginner,g09,"Guitar Hero 5 (USA) (En,Fr)",21st Century Schizoid Man,Beginner
+g09t2-easy,g09,"Guitar Hero 5 (USA) (En,Fr)",21st Century Schizoid Man,Easy
+g09t2-medium,g09,"Guitar Hero 5 (USA) (En,Fr)",21st Century Schizoid Man,Medium
+g09t2-hard,g09,"Guitar Hero 5 (USA) (En,Fr)",21st Century Schizoid Man,Hard
+g09t2-expert,g09,"Guitar Hero 5 (USA) (En,Fr)",21st Century Schizoid Man,Expert
+g10t1-beginner,g10,Guitar Hero - Van Halen (USA),Eruption,Beginner
+g10t1-easy,g10,Guitar Hero - Van Halen (USA),Eruption,Easy
+g10t1-medium,g10,Guitar Hero - Van Halen (USA),Eruption,Medium
+g10t1-hard,g10,Guitar Hero - Van Halen (USA),Eruption,Hard
+g10t1-expert,g10,Guitar Hero - Van Halen (USA),Eruption,Expert
+g10t2-beginner,g10,Guitar Hero - Van Halen (USA),Spanish Fly,Beginner
+g10t2-easy,g10,Guitar Hero - Van Halen (USA),Spanish Fly,Easy
+g10t2-medium,g10,Guitar Hero - Van Halen (USA),Spanish Fly,Medium
+g10t2-hard,g10,Guitar Hero - Van Halen (USA),Spanish Fly,Hard
+g10t2-expert,g10,Guitar Hero - Van Halen (USA),Spanish Fly,Expert

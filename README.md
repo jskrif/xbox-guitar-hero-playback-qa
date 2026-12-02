@@ -11,3 +11,5 @@ This project runs cloud analysis of scored Xbox Series S gameplay captured from 
 5. Apply one candidate fix in the affected game's profile, replay the failing passage and its same-session repeat, then run neighboring difficulties and a previously passing title. Close the issue after the new footage and measurements meet that issue's acceptance criteria. Preserve the prior profile for rollback.
 
 A synthetic audiovisual preflight can run at any time. The baseline analysis workflow requires the complete capture manifest. The timing of a physical guitar, television or soundbar requires a separate measurement at the device.
+
+The [hosted Colab notebook](https://colab.research.google.com/github/jskrif/xbox-guitar-hero-playback-qa/blob/main/Cloud_Playback_QA.ipynb) runs the same analyzer when GitHub Actions is unavailable. Start with its synthetic test. The footage cell waits for a complete baseline release.
