@@ -33,6 +33,10 @@ def required_inputs():
 
 def validate_manifest(manifest, assets):
     required = required_inputs()
+    if "difficulty" in manifest:
+        if manifest["difficulty"]!="Expert":
+            raise ValueError("Unknown baseline difficulty scope")
+        required={key:row for key,row in required.items() if row["difficulty"]=="Expert"}
     if manifest.get("format") != 1 or manifest.get("complete") is not True:
         raise ValueError("A completed NAS baseline manifest is required")
     recorded = set()
